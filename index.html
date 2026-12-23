@@ -3,44 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b24">
-  <meta name="description" content="Ganga Humsafar — a soulful riverside experience by the Ganges. Coming soon.">
-  <title>Ganga Humsafar | Coming Soon</title>
+  <meta name="theme-color" content="#17392f">
+  <meta name="description" content="Discover Ganga Humsafar at Sampada Village — a nature-led stay and soulful escape near the Ganges. Enquire on WhatsApp.">
+  <meta property="og:title" content="Ganga Humsafar | Find your way back to the river">
+  <meta property="og:description" content="A soulful escape by the Ganges. Discover the experience at Sampada Village.">
+  <meta property="og:type" content="website">
+  <title>Ganga Humsafar | A soulful escape by the Ganges</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      min-height: 100vh; display: grid; place-items: center; overflow: hidden;
-      font-family: Georgia, "Times New Roman", serif; color: #f7f3e9;
-      background:
-        radial-gradient(ellipse at 72% 22%, rgba(190,166,111,.24), transparent 30%),
-        radial-gradient(ellipse at 20% 78%, rgba(80,132,112,.32), transparent 38%),
-        linear-gradient(145deg, #0b211c 0%, #16392f 48%, #091b18 100%);
-    }
-    body:before {
-      content: ""; position: fixed; inset: 0; opacity: .22; pointer-events: none;
-      background: repeating-linear-gradient(172deg, transparent 0 48px, rgba(220,211,177,.08) 49px 50px, transparent 51px 86px);
-      mask-image: linear-gradient(transparent, #000 45%, #000);
-    }
-    main { position: relative; width: min(900px, 90vw); padding: 70px 28px; text-align: center; }
-    .eyebrow { font: 11px/1.5 Arial, sans-serif; letter-spacing: .34em; text-transform: uppercase; color: #d7c69b; }
-    h1 { margin: 25px 0 18px; font-size: clamp(48px, 9vw, 88px); line-height: .98; font-weight: 400; letter-spacing: -.045em; }
-    .rule { width: 66px; height: 1px; margin: 30px auto; background: #cbb887; }
-    .intro { max-width: 570px; margin: 0 auto; color: #e0e3d8; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.7; }
-    .coming { margin-top: 54px; font: 12px/1.5 Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #e3d2a6; }
-    .foot { margin-top: 14px; font: 10px/1.6 Arial, sans-serif; letter-spacing: .2em; color: rgba(240,238,224,.6); }
-    @media (max-width: 520px) { main { padding: 48px 20px; } .coming { margin-top: 42px; } }
+    :root{--forest:#17392f;--deep:#102820;--sage:#82977d;--cream:#f5f1e7;--paper:#fbf9f3;--sand:#d9c9a6;--ink:#26352d;--muted:#68736a;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}img{display:block;width:100%;object-fit:cover}button,input,select,textarea{font:inherit}.serif,h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:400}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.topline{background:var(--deep);color:#e7dfcb;text-align:center;padding:9px 15px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}.nav{position:absolute;z-index:5;top:37px;left:0;right:0;color:white}.navin{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff42}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;border:1px solid #d9c9a6;border-radius:50%;display:grid;place-items:center;color:#e7d7b4;font-family:Georgia;font-size:21px}.brandname{font:19px 'Playfair Display',serif;letter-spacing:.02em}.brandtag{font-size:8px;letter-spacing:.23em;text-transform:uppercase;opacity:.75;margin-top:3px}.links{display:flex;align-items:center;gap:29px;font-size:12px;letter-spacing:.07em}.links a:not(.btn):hover{color:#e5d2a8}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 21px;background:var(--sand);color:var(--deep);font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;border:1px solid var(--sand);transition:.2s}.btn:hover{background:#eadfc7;transform:translateY(-1px)}.btn.outline{background:transparent;color:white;border-color:#ffffff9c}.btn.dark{background:var(--forest);border-color:var(--forest);color:white}.menu{display:none;background:none;border:1px solid #ffffff80;color:white;padding:9px 12px}.hero{min-height:740px;height:min(850px,100svh);position:relative;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(8,26,20,.76),rgba(8,26,20,.34) 57%,rgba(8,26,20,.18)),linear-gradient(0deg,rgba(8,26,20,.38),transparent 50%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85') center/cover}.herocopy{position:relative;padding-top:80px;max-width:760px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#e2d2ad}.hero h1{font-size:clamp(54px,8vw,102px);line-height:1.02;letter-spacing:-.035em;margin:22px 0}.hero p{font-size:17px;line-height:1.8;max-width:530px;color:#f1eee5}.heroactions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.scrollhint{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#fff9}.section{padding:105px 0}.introgrid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}.sectionlabel{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8a7854}.section h2{font-size:clamp(37px,5vw,57px);line-height:1.12;margin:17px 0 23px;color:var(--forest)}.lead{font-size:16px;line-height:1.9;color:#657168}.introimage{height:520px;position:relative}.introimage img{height:100%}.image-note{position:absolute;bottom:-20px;left:-22px;background:var(--sand);padding:19px 24px;color:var(--deep);font:18px 'Playfair Display',serif}.textlink{display:inline-block;margin-top:23px;border-bottom:1px solid #9a8a68;padding-bottom:7px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--forest)}.darksection{background:var(--forest);color:white}.darksection h2{color:#f6f1e5}.darksection .lead{color:#d0d9d0}.center{text-align:center}.center .lead{max-width:650px;margin:0 auto}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}.card{background:#23483b;min-height:300px;padding:32px 28px;border:1px solid #ffffff20}.cardno{font:13px 'Playfair Display',serif;color:#d6c49b}.card h3{font-size:26px;color:#f4efdf;margin:35px 0 12px}.card p{font-size:13px;line-height:1.8;color:#d2dcd3;margin:0}.staygrid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.stayphoto{height:510px}.stayphoto img{height:100%}.staycopy ul{list-style:none;padding:0;margin:27px 0}.staycopy li{padding:12px 0;border-bottom:1px solid #ddd8ca;color:#536157;font-size:13px}.staycopy li:before{content:'—';color:#a58c5c;margin-right:12px}.note{font-size:11px;color:#7a8279;line-height:1.7;margin-top:16px}.quote{padding:85px 0;background:#e9e5d9;text-align:center}.quote blockquote{max-width:850px;margin:0 auto;font:clamp(27px,4vw,43px)/1.35 'Playfair Display',serif;color:var(--forest)}.quote span{display:block;margin-top:24px;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#857653}.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:230px 230px;gap:12px;margin-top:42px}.gallery img{height:100%}.gallery img:first-child{grid-row:span 2}.location{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.locationpanel{background:#e9e5d9;padding:44px}.locationpanel h3{font-size:29px;color:var(--forest);margin:0 0 15px}.locationpanel p{font-size:13px;line-height:1.8;color:#657168}.faq{max-width:800px;margin:40px auto 0}.faq details{border-bottom:1px solid #dcd8cc;padding:19px 0}.faq summary{cursor:pointer;list-style:none;font:20px 'Playfair Display',serif;color:var(--forest)}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';float:right;color:#9b895e}.faq details[open] summary:after{content:'−'}.faq p{font-size:13px;line-height:1.8;color:#68736a;max-width:680px}.contact{background:var(--deep);color:white;padding:95px 0}.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}.contact h2{color:white}.contact .lead{color:#c8d1c9}.form{background:#f7f4eb;color:var(--ink);padding:30px}.form label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;color:#5e6c61}.form input,.form select,.form textarea{width:100%;border:1px solid #d9d7cc;background:white;padding:13px;margin:0 0 17px;color:var(--ink);border-radius:0}.form textarea{min-height:88px;resize:vertical}.form .btn{width:100%;cursor:pointer}.footer{background:#0b1d17;color:#d6d8cd;padding:35px 0}.footrow{display:flex;justify-content:space-between;gap:20px;align-items:center}.footcopy{font-size:10px;color:#aab5aa;line-height:1.7}.footlinks{display:flex;gap:20px;font-size:10px}.wa{position:fixed;z-index:10;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:white;box-shadow:0 5px 22px #0003}.wa svg{width:29px;height:29px;fill:currentColor}.mobilecta{display:none}
+    @media(max-width:800px){.links{display:none;position:absolute;top:82px;left:0;right:0;background:var(--deep);padding:24px;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.navin{height:72px}.hero{min-height:700px;height:92svh;background-position:58% center}.herocopy{padding-top:80px}.introgrid,.staygrid,.location,.contactgrid{grid-template-columns:1fr;gap:42px}.section{padding:75px 0}.introimage{height:390px;margin-left:18px}.cards{grid-template-columns:1fr;gap:12px}.card{min-height:220px}.card h3{margin-top:22px}.stayphoto{height:360px;order:2}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 190px}.gallery img:first-child{grid-row:span 2}.gallery img:last-child{display:none}.locationpanel{padding:30px}.footrow{align-items:flex-start;flex-direction:column}.mobilecta{display:inline-flex}.heroactions .outline{display:none}}
+    @media(max-width:420px){.wrap{width:calc(100% - 34px)}.hero h1{font-size:54px}.hero p{font-size:15px}.gallery{grid-template-rows:150px 150px}.brandname{font-size:17px}}
   </style>
 </head>
 <body>
+  <div class="topline">A slower rhythm. A deeper connection. A journey by the Ganges.</div>
+  <header class="nav"><div class="wrap navin">
+    <a class="brand" href="#home" aria-label="Ganga Humsafar home"><span class="brandmark">ग</span><span><span class="brandname">Ganga Humsafar</span><span class="brandtag" style="display:block">An experience worth the journey</span></span></a>
+    <nav class="links" id="navlinks" aria-label="Main navigation"><a href="#story">Our story</a><a href="#stay">The stay</a><a href="#experiences">Experiences</a><a href="#location">Find us</a><a class="btn" href="#enquire">Plan your visit</a></nav>
+    <button class="menu" id="menubtn" aria-label="Open navigation" aria-expanded="false">Menu</button>
+  </div></header>
   <main>
-    <div class="eyebrow">A soulful escape by the Ganges</div>
-    <h1>Ganga Humsafar</h1>
-    <div class="rule"></div>
-    <p class="intro">Some journeys bring you closer to nature, to stillness, and to yourself. A new riverside experience is taking shape.</p>
-    <div class="coming">Our website is coming soon</div>
-    <div class="foot">AN EXPERIENCE WORTH THE JOURNEY</div>
+    <section class="hero" id="home"><div class="wrap"><div class="herocopy">
+      <div class="eyebrow">Near the timeless Ganges · Uttar Pradesh</div>
+      <h1>Find your way<br>back to the river.</h1>
+      <p>Step away from the rush. Breathe with nature. Make room for the moments that matter at Ganga Humsafar, a soulful riverside escape at Sampada Village.</p>
+      <div class="heroactions"><a class="btn" href="#enquire">Enquire on WhatsApp ↗</a><a class="btn outline" href="#story">Discover the experience</a></div>
+    </div></div><div class="scrollhint">Scroll to explore ↓</div></section>
+
+    <section class="section" id="story"><div class="wrap introgrid">
+      <div><div class="sectionlabel">A place to pause</div><h2>More than a stay.<br>A feeling to take home.</h2>
+        <p class="lead">Some journeys are not about how far you go. They are about what you find along the way — open skies, unhurried mornings, the quiet presence of the river and time with the people who matter.</p>
+        <p class="lead">Ganga Humsafar brings this spirit to Sampada Village: a nature-led retreat shaped around simplicity, connection and the timeless landscape of the Ganges.</p>
+        <a class="textlink" href="#enquire">Start planning your escape →</a>
+      </div>
+      <div class="introimage"><img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Peaceful mountain lake and open landscape"><div class="image-note">Come as you are. Leave a little lighter.</div></div>
+    </div></section>
+
+    <section class="section darksection" id="experiences"><div class="wrap center">
+      <div class="sectionlabel" style="color:#d6c49b">The Ganga Humsafar spirit</div><h2>Make space for what matters.</h2>
+      <p class="lead">A thoughtful mix of nature, village life and slow moments. Shape your visit around the kind of time you want to spend.</p>
+      <div class="cards">
+        <article class="card"><div class="cardno">01 / SLOW DOWN</div><h3>Time by the river</h3><p>Trade the everyday rush for open horizons, fresh air and the restorative rhythm of the Ganges region.</p></article>
+        <article class="card"><div class="cardno">02 / RECONNECT</div><h3>Time together</h3><p>Make room for conversations, shared meals and unhurried time with family and friends.</p></article>
+        <article class="card"><div class="cardno">03 / EXPLORE</div><h3>Closer to nature</h3><p>Discover the rural landscape and the simple pleasures of a village-side escape at Sampada Village.</p></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="stay"><div class="wrap staygrid">
+      <div class="stayphoto"><img loading="lazy" src="https://images.unsplash.com/photo-1449158743715-0a90ebab0c7d?auto=format&fit=crop&w=1100&q=85" alt="A peaceful nature retreat surrounded by trees"></div>
+      <div class="staycopy"><div class="sectionlabel">Stay at Sampada Village</div><h2>Stay close to nature.</h2>
+        <p class="lead">The experience is envisioned around six eco-huts, offering an intimate setting for guests looking to slow down and reconnect with the outdoors.</p>
+        <ul><li>An intimate, nature-led retreat setting</li><li>A peaceful base for family and friends</li><li>Space to enjoy the Ganga region at your own pace</li></ul>
+        <a class="btn dark" href="#enquire">Ask about your stay ↗</a>
+        <p class="note">Accommodation details, amenities, tariffs and availability are shared directly by our team and may vary by date.</p>
+      </div>
+    </div></section>
+
+    <section class="quote"><div class="wrap"><blockquote>“Let the river slow your thoughts, and let the journey bring you closer.”</blockquote><span>Ganga Humsafar · An experience worth the journey</span></div></section>
+
+    <section class="section"><div class="wrap center"><div class="sectionlabel">A glimpse of the feeling</div><h2>Nature sets the pace.</h2><p class="lead">A visual mood for days shaped by water, greenery and open skies.</p>
+      <div class="gallery"><img loading="lazy" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85" alt="Open natural landscape"><img loading="lazy" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85" alt="Sunlight through a green forest"><img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=85" alt="Still water and mountains"><img loading="lazy" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="Sunlit natural scenery"></div>
+      <p class="note">Images are illustrative and represent the natural mood of the experience; they are not photographs of the property.</p>
+    </div></section>
+
+    <section class="section" id="location"><div class="wrap location">
+      <div><div class="sectionlabel">The journey begins here</div><h2>Find your way to the Ganges.</h2><p class="lead">Ganga Humsafar is being developed at Sampada Village in the Ganga region of Uttar Pradesh, near the Brijghat area. Get in touch with our team for the exact location, route guidance and visit planning.</p><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Brijghat%2C+Uttar+Pradesh" target="_blank" rel="noopener">Explore the region on Maps ↗</a></div>
+      <div class="locationpanel"><h3>Plan a visit</h3><p>Tell us when you would like to come and how many people are travelling. Our team can help you with current stay information and directions.</p><p><strong>Location:</strong> Sampada Village, Ganga region, Uttar Pradesh</p><p><strong>Enquiries:</strong> +91 87458 63882</p><a class="textlink" href="https://wa.me/918745863882?text=Namaste%2C%20I%20would%20like%20to%20know%20more%20about%20Ganga%20Humsafar." target="_blank" rel="noopener">Message us on WhatsApp →</a></div>
+    </div></section>
+
+    <section class="section" style="padding-top:30px"><div class="wrap center"><div class="sectionlabel">A few things you may want to know</div><h2>Before you set out.</h2>
+      <div class="faq">
+        <details><summary>How do I enquire about a stay?</summary><p>Use the WhatsApp enquiry button or the short form below. Share your preferred dates and group size; our team will respond with the latest details.</p></details>
+        <details><summary>How many accommodation units are planned?</summary><p>The Sampada Village concept includes six eco-huts. Please confirm current operational status, room configuration and availability with our team before travelling.</p></details>
+        <details><summary>Can I plan a family or group visit?</summary><p>Yes, you can contact the team to discuss your group size and the kind of visit you have in mind. Arrangements are subject to confirmation.</p></details>
+        <details><summary>Where exactly is the property?</summary><p>The project is in the Ganga region near Brijghat, Uttar Pradesh. Request the exact map pin and route from our team before starting your journey.</p></details>
+      </div>
+    </div></section>
+
+    <section class="contact" id="enquire"><div class="wrap contactgrid">
+      <div><div class="sectionlabel" style="color:#d6c49b">Your journey starts with a hello</div><h2>Let's plan your<br>Ganga Humsafar moment.</h2><p class="lead">Whether you are thinking of a quiet break, family time or a group visit, send us a message. We would love to hear from you.</p><p style="font-size:13px;color:#e6dfcc;margin-top:30px">WhatsApp / Call enquiries<br><strong style="font-size:20px;color:white">+91 87458 63882</strong></p><a class="textlink" style="color:#e1d0a8" href="https://wa.me/918745863882?text=Namaste%2C%20I%20am%20interested%20in%20Ganga%20Humsafar." target="_blank" rel="noopener">Open WhatsApp directly →</a></div>
+      <form class="form" id="enquiryform">
+        <label for="guestname">Your name</label><input id="guestname" name="name" placeholder="Enter your name" required>
+        <label for="guestdate">Preferred visit date</label><input id="guestdate" name="date" type="date">
+        <label for="guests">Number of guests</label><select id="guests" name="guests"><option value="">Select group size</option><option>1–2 guests</option><option>3–5 guests</option><option>6–10 guests</option><option>11+ guests</option></select>
+        <label for="interest">What are you planning?</label><select id="interest" name="interest"><option>Stay enquiry</option><option>Family visit</option><option>Group visit</option><option>Experience / collaboration</option><option>Other enquiry</option></select>
+        <label for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Tell us a little more..."></textarea>
+        <button class="btn dark" type="submit">Send enquiry on WhatsApp ↗</button>
+        <p class="note">Your details will be placed into a WhatsApp message for you to review and send. This form does not store or submit data to a website database.</p>
+      </form>
+    </div></section>
   </main>
+  <footer class="footer"><div class="wrap footrow"><div><div class="brandname">Ganga Humsafar</div><div class="footcopy">An experience worth the journey.<br>© <span id="year"></span> Ganga Humsafar. All rights reserved.</div></div><div class="footlinks"><a href="#story">Our story</a><a href="#stay">Stay</a><a href="#enquire">Contact</a></div></div></footer>
+  <a class="wa" href="https://wa.me/918745863882?text=Namaste%2C%20I%20would%20like%20to%20know%20more%20about%20Ganga%20Humsafar." target="_blank" rel="noopener" aria-label="Chat with Ganga Humsafar on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.88 3 3.06 8.82 3.06 15.98c0 2.29.6 4.52 1.75 6.49L3 29l6.7-1.76a12.95 12.95 0 0 0 6.34 1.65h.01c7.16 0 12.98-5.82 12.98-12.98A12.9 12.9 0 0 0 16.04 3zm0 23.7h-.01c-1.98 0-3.92-.53-5.61-1.53l-.4-.24-3.98 1.04 1.06-3.88-.26-.4a10.7 10.7 0 0 1-1.65-5.71c0-5.99 4.87-10.86 10.86-10.86 2.9 0 5.63 1.13 7.68 3.18a10.8 10.8 0 0 1 3.18 7.69c0 5.99-4.87 10.86-10.87 10.86zm5.96-8.14c-.33-.16-1.94-.96-2.24-1.07-.3-.11-.52-.16-.74.16-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08-.33-.16-1.39-.51-2.65-1.63-.98-.87-1.64-1.94-1.83-2.27-.19-.33-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.33.33-.55.11-.22.06-.41-.03-.57-.08-.16-.74-1.78-1.01-2.43-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.33-1.14 1.12-1.14 2.73s1.17 3.17 1.33 3.39c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.94-.79 2.21-1.56.27-.77.27-1.42.19-1.56-.08-.14-.3-.22-.63-.38z"/></svg></a>
+  <script>
+    const menuButton=document.getElementById('menubtn');
+    const navLinks=document.getElementById('navlinks');
+    menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('enquiryform').addEventListener('submit',event=>{
+      event.preventDefault();
+      const name=document.getElementById('guestname').value.trim();
+      const date=document.getElementById('guestdate').value||'Flexible';
+      const guests=document.getElementById('guests').value||'Not specified';
+      const interest=document.getElementById('interest').value;
+      const message=document.getElementById('message').value.trim()||'No additional details';
+      const text='Namaste Ganga Humsafar team, I would like to make an enquiry.\n\nName: '+name+'\nPreferred date: '+date+'\nGuests: '+guests+'\nEnquiry: '+interest+'\nDetails: '+message+'\n\nPlease share the details. Thank you.';
+      window.open('https://wa.me/918745863882?text='+encodeURIComponent(text),'_blank','noopener');
+    });
+  </script>
 </body>
 </html>
