@@ -1,0 +1,39 @@
+name: Cross-device browser QA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test dependencies
+        run: npm install
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Wait for GitHub Pages deployment
+        run: |
+          for i in {1..24}; do
+            if curl -fsS https://nkrai2004.github.io/gangahumsafar.com/ >/dev/null; then exit 0; fi
+            sleep 10
+          done
+          echo "GitHub Pages site did not become available" >&2
+          exit 1
+      - name: Run desktop, iOS, Android and tablet tests
+        run: npx playwright test
+        env:
+          SITE_URL: https://nkrai2004.github.io/gangahumsafar.com/
+      - name: Upload browser traces on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cross-device-playwright-traces
+          path: test-results/
+          retention-days: 7
