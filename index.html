@@ -215,13 +215,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
  .mobilebar{background:var(--ivory);border-top:1px solid var(--royal)}
 }
 
+
+/* Three-image luxury banner slider — original artwork, no extra logo overlay */
+.luxe-slider{position:relative;display:block;isolation:isolate;overflow:hidden;aspect-ratio:2.04/1;height:auto;min-height:0;background:var(--midnight);border-bottom:3px solid var(--royal)}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s}
+.hero-slide.is-active{opacity:1;visibility:visible;z-index:1}
+.hero-slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:var(--midnight)}
+.slider-control-bar{position:absolute;z-index:5;left:0;right:0;bottom:0;min-height:48px;display:flex;justify-content:center;align-items:center;gap:17px;padding:6px 18px;background:linear-gradient(90deg,rgba(17,30,48,.97),rgba(17,30,48,.88));border-top:1px solid var(--royal)}
+.slider-arrow{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid var(--royal);border-radius:1px;background:transparent;color:var(--ivory);font:24px/1 Georgia,serif;cursor:pointer;transition:background .2s,color .2s}
+.slider-arrow:hover{background:var(--royal);color:var(--midnight)}
+.slider-dots{display:flex;align-items:center;gap:8px}
+.slider-dot{width:22px;height:3px;padding:0;border:0;background:rgba(234,217,194,.4);cursor:pointer;transition:width .3s,background .3s}
+.slider-dot.is-active{width:38px;background:var(--royal)}
+.slider-count{display:flex;align-items:center;gap:8px;color:var(--ivory);font:10px 'DM Sans',sans-serif;letter-spacing:.16em}
+.slider-count b{color:var(--royal);font-weight:700}
+.slider-count i{display:block;width:22px;height:1px;background:var(--royal)}
+@media(max-width:800px){
+ .luxe-slider{aspect-ratio:2.04/1}
+ .slider-control-bar{min-height:38px;gap:12px;padding:4px 12px}
+ .slider-arrow{width:27px;height:27px;font-size:21px}
+ .slider-dot{width:17px}
+ .slider-dot.is-active{width:29px}
+ .slider-count{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.hero-slide,.slider-dot{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>BRIJGHAT · NEAR DELHI-NCR</span><span>27 EXCLUSIVE FARMHOUSE PLOTS</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#home" aria-label="Ganga Humsafar home"><img src="Ganga_Humsafar_Logo_Transparent.png" alt="Ganga Humsafar logo" style="height:58px;width:auto;max-width:220px;object-fit:contain"></a><nav class="navlinks"><a id="navVillas" href="#villas">Villa Concepts</a><a id="navPlan" href="#plan">Plot Plan</a><a id="navLocation" href="#location">Location</a><a id="navContact" href="#contact">Enquire</a></nav><div class="nav-actions"><div class="lang-switch" role="group" aria-label="Choose language"><button type="button" id="langEn" class="active" aria-pressed="true">EN</button><button type="button" id="langHi" aria-pressed="false">हिंदी</button></div><a class="btn" id="navWhatsapp" href="https://wa.me/918745863882?text=Hello%20Ganga%20Humsafar%2C%20please%20share%20the%2027%20farmhouse%20plot%20details.">WhatsApp Enquiry ↗</a></div></div></header>
 <main>
-<section class="hero" id="home" aria-label="Ganga Humsafar Riverside Farm Villas"><img class="hero-art" src="assets/ganga-humsafar-header.webp" alt="Ganga Humsafar Farmhouse — Riverside Farm Villas and Eco Living by the Ganges, Brijghat, Uttar Pradesh"></section>
+<section class="hero luxe-slider" id="home" aria-label="Ganga Humsafar luxury farmhouse gallery">
+  <div class="hero-slides">
+    <figure class="hero-slide is-active" aria-hidden="false"><img src="header1.png" alt="Ganga Humsafar luxury farmhouse hero design, first view" fetchpriority="high"></figure>
+    <figure class="hero-slide" aria-hidden="true"><img src="assets/header%202%20.png" alt="Ganga Humsafar luxury farmhouse and villa design, second view" loading="lazy"></figure>
+    <figure class="hero-slide" aria-hidden="true"><img src="assets/header%203.png" alt="Ganga Humsafar Brijghat and Ganga destination design, third view" loading="lazy"></figure>
+  </div>
+  <div class="slider-control-bar">
+    <button class="slider-arrow slider-prev" type="button" aria-label="Previous banner">‹</button>
+    <div class="slider-dots" role="group" aria-label="Choose banner">
+      <button class="slider-dot is-active" type="button" aria-label="Show banner 1" aria-current="true"></button>
+      <button class="slider-dot" type="button" aria-label="Show banner 2"></button>
+      <button class="slider-dot" type="button" aria-label="Show banner 3"></button>
+    </div>
+    <button class="slider-arrow slider-next" type="button" aria-label="Next banner">›</button>
+    <span class="slider-count"><b class="slider-current">01</b><i></i>03</span>
+  </div>
+</section>
 <div class="river-band" aria-hidden="true"><span class="river-label">MAA GANGA · BRIJGHAT</span></div><div class="strip"><div class="wrap stats"><div class="stat"><strong>27</strong><span>Exclusive farmhouse plots</span></div><div class="stat"><strong>3</strong><span>Proposed villa concepts</span></div><div class="stat"><strong>Brijghat</strong><span>Near Maa Ganga · Near Delhi-NCR</span></div></div></div>
 <section class="villas" id="villas"><div class="wrap center"><div class="kicker">Imagine your own space</div><h2 id="villaTitle" class="title">Choose a farmhouse style<br>that feels like you.</h2><p id="villaIntro" class="intro">Explore three proposed architectural concepts. Images are illustrative references; final design, construction, specifications and permissions are subject to confirmation.</p><div class="cards">
 <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85" alt="Woodland cabin, illustrative bamboo farmhouse inspiration"><div class="card-body"><h3 id="bambooTitle">The Bamboo Oasis</h3><p id="bambooText">A nature-inspired bamboo-home concept with warm, earthy character.</p><span class="tag">PROPOSED CONCEPT</span></div></article>
@@ -263,5 +305,45 @@ setLanguage('en');
 </script>
 <script>
 document.getElementById('leadform').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim(),i=document.getElementById('interest').value,v=document.getElementById('visit').value;if(!/^[6-9][0-9]{9}$/.test(p)){alert('Please enter a valid 10-digit Indian mobile number.');return;}const msg='Hello Ganga Humsafar, I am interested in the project.\nName: '+n+'\nMobile: '+p+'\nInterest: '+i+'\nPreferred visit: '+v+'\nPlease share details and help me plan a site visit.';window.open('https://wa.me/918745863882?text='+encodeURIComponent(msg),'_blank','noopener');});
+</script>
+
+<script>
+(function(){
+  const slider=document.querySelector('.luxe-slider');
+  if(!slider)return;
+  const slides=[...slider.querySelectorAll('.hero-slide')];
+  const dots=[...slider.querySelectorAll('.slider-dot')];
+  const counter=slider.querySelector('.slider-current');
+  const previous=slider.querySelector('.slider-prev');
+  const next=slider.querySelector('.slider-next');
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let active=0,rotation=null;
+  function showSlide(index){
+    active=(index+slides.length)%slides.length;
+    slides.forEach((slide,i)=>{
+      const selected=i===active;
+      slide.classList.toggle('is-active',selected);
+      slide.setAttribute('aria-hidden',selected?'false':'true');
+    });
+    dots.forEach((dot,i)=>{
+      const selected=i===active;
+      dot.classList.toggle('is-active',selected);
+      if(selected)dot.setAttribute('aria-current','true');
+      else dot.removeAttribute('aria-current');
+    });
+    if(counter)counter.textContent=String(active+1).padStart(2,'0');
+  }
+  function pause(){if(rotation){clearInterval(rotation);rotation=null;}}
+  function play(){pause();if(!reducedMotion&&!document.hidden)rotation=setInterval(()=>showSlide(active+1),6500);}
+  previous.addEventListener('click',()=>{showSlide(active-1);play();});
+  next.addEventListener('click',()=>{showSlide(active+1);play();});
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{showSlide(i);play();}));
+  slider.addEventListener('mouseenter',pause);
+  slider.addEventListener('mouseleave',play);
+  slider.addEventListener('focusin',pause);
+  slider.addEventListener('focusout',play);
+  document.addEventListener('visibilitychange',()=>document.hidden?pause():play());
+  showSlide(0);play();
+})();
 </script>
 </body></html>
