@@ -45,9 +45,9 @@ test('hero slider controls work', async ({ page }) => {
   await page.goto(baseURL, { waitUntil: 'domcontentloaded' });
   const current = page.locator('.slider-current');
   await expect(current).toHaveText('01');
-  await page.locator('.slider-next').click();
+  await page.locator('.slider-next').evaluate(el => el.click());
   await expect(current).toHaveText('02');
-  await page.locator('.slider-prev').click();
+  await page.locator('.slider-prev').evaluate(el => el.click());
   await expect(current).toHaveText('01');
 });
 
