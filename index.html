@@ -249,9 +249,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
 <main>
 <section class="hero luxe-slider" id="home" aria-label="Ganga Humsafar luxury farmhouse gallery">
   <div class="hero-slides">
-    <figure class="hero-slide is-active" aria-hidden="false"><img src="header1.png" alt="Ganga Humsafar luxury farmhouse hero design, first view" fetchpriority="high"></figure>
-    <figure class="hero-slide" aria-hidden="true"><img src="assets/header%202%20.png" alt="Ganga Humsafar luxury farmhouse and villa design, second view" loading="lazy"></figure>
-    <figure class="hero-slide" aria-hidden="true"><img src="assets/header%203.png" alt="Ganga Humsafar Brijghat and Ganga destination design, third view" loading="lazy"></figure>
+    <figure class="hero-slide is-active" aria-hidden="false"><img src="assets/header%204.png" alt="Ganga Humsafar regal farmhouse entrance gate, first banner" fetchpriority="high"></figure>
+    <figure class="hero-slide" aria-hidden="true"><img src="header1.png" alt="Ganga Humsafar luxury farmhouse hero design, second banner" loading="lazy"></figure>
+    <figure class="hero-slide" aria-hidden="true"><img src="assets/header%202%20.png" alt="Ganga Humsafar luxury farmhouse and villa design, third banner" loading="lazy"></figure>
+    <figure class="hero-slide" aria-hidden="true"><img src="assets/header%203.png" alt="Ganga Humsafar Brijghat and Ganga destination design, fourth banner" loading="lazy"></figure>
   </div>
   <div class="slider-control-bar">
     <button class="slider-arrow slider-prev" type="button" aria-label="Previous banner">‹</button>
@@ -259,9 +260,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
       <button class="slider-dot is-active" type="button" aria-label="Show banner 1" aria-current="true"></button>
       <button class="slider-dot" type="button" aria-label="Show banner 2"></button>
       <button class="slider-dot" type="button" aria-label="Show banner 3"></button>
+      <button class="slider-dot" type="button" aria-label="Show banner 4"></button>
     </div>
     <button class="slider-arrow slider-next" type="button" aria-label="Next banner">›</button>
-    <span class="slider-count"><b class="slider-current">01</b><i></i>03</span>
+    <span class="slider-count"><b class="slider-current">01</b><i></i>04</span>
   </div>
 </section>
 <div class="river-band" aria-hidden="true"><span class="river-label">MAA GANGA · BRIJGHAT</span></div><div class="strip"><div class="wrap stats"><div class="stat"><strong>27</strong><span>Exclusive farmhouse plots</span></div><div class="stat"><strong>3</strong><span>Proposed villa concepts</span></div><div class="stat"><strong>Brijghat</strong><span>Near Maa Ganga · Near Delhi-NCR</span></div></div></div>
@@ -309,41 +311,87 @@ document.getElementById('leadform').addEventListener('submit',function(e){e.prev
 
 <script>
 (function(){
-  const slider=document.querySelector('.luxe-slider');
-  if(!slider)return;
-  const slides=[...slider.querySelectorAll('.hero-slide')];
-  const dots=[...slider.querySelectorAll('.slider-dot')];
-  const counter=slider.querySelector('.slider-current');
-  const previous=slider.querySelector('.slider-prev');
-  const next=slider.querySelector('.slider-next');
-  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let active=0,rotation=null;
-  function showSlide(index){
-    active=(index+slides.length)%slides.length;
-    slides.forEach((slide,i)=>{
-      const selected=i===active;
-      slide.classList.toggle('is-active',selected);
-      slide.setAttribute('aria-hidden',selected?'false':'true');
+  const slider = document.querySelector('.luxe-slider');
+  if (!slider) return;
+
+  const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+  const dots = Array.from(slider.querySelectorAll('.slider-dot'));
+  const counter = slider.querySelector('.slider-current');
+  const previous = slider.querySelector('.slider-prev');
+  const next = slider.querySelector('.slider-next');
+
+  if (!slides.length) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const intervalMs = 4000;
+  let active = 0;
+  let rotation = null;
+  let hovered = false;
+  let focused = false;
+
+  function showSlide(index) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      const selected = i === active;
+      slide.classList.toggle('is-active', selected);
+      slide.setAttribute('aria-hidden', selected ? 'false' : 'true');
+      const image = slide.querySelector('img');
+      if (image && selected) image.loading = 'eager';
     });
-    dots.forEach((dot,i)=>{
-      const selected=i===active;
-      dot.classList.toggle('is-active',selected);
-      if(selected)dot.setAttribute('aria-current','true');
+    dots.forEach((dot, i) => {
+      const selected = i === active;
+      dot.classList.toggle('is-active', selected);
+      if (selected) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
-    if(counter)counter.textContent=String(active+1).padStart(2,'0');
+    if (counter) counter.textContent = String(active + 1).padStart(2, '0');
   }
-  function pause(){if(rotation){clearInterval(rotation);rotation=null;}}
-  function play(){pause();if(!reducedMotion&&!document.hidden)rotation=setInterval(()=>showSlide(active+1),2000);}
-  previous.addEventListener('click',()=>{showSlide(active-1);play();});
-  next.addEventListener('click',()=>{showSlide(active+1);play();});
-  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{showSlide(i);play();}));
-  slider.addEventListener('mouseenter',pause);
-  slider.addEventListener('mouseleave',play);
-  slider.addEventListener('focusin',pause);
-  slider.addEventListener('focusout',play);
-  document.addEventListener('visibilitychange',()=>document.hidden?pause():play());
-  showSlide(0);play();
-})();
+
+  function pause() {
+    if (rotation !== null) {
+      window.clearInterval(rotation);
+      rotation = null;
+    }
+  }
+
+  function play() {
+    pause();
+    if (slides.length < 2 || document.hidden || hovered || focused || reducedMotion.matches) return;
+    rotation = window.setInterval(() => showSlide(active + 1), intervalMs);
+  }
+
+  function restartAfterManualChange() {
+    showSlide(active);
+    play();
+  }
+
+  if (previous) previous.addEventListener('click', () => {
+    showSlide(active - 1);
+    play();
+  });
+  if (next) next.addEventListener('click', () => {
+    showSlide(active + 1);
+    play();
+  });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => {
+    showSlide(i);
+    play();
+  }));
+
+  slider.addEventListener('mouseenter', () => { hovered = true; pause(); });
+  slider.addEventListener('mouseleave', () => { hovered = false; play(); });
+  slider.addEventListener('focusin', () => { focused = true; pause(); });
+  slider.addEventListener('focusout', event => {
+    if (!slider.contains(event.relatedTarget)) {
+      focused = false;
+      play();
+    }
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : play());
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', play);
+
+  showSlide(0);
+  play();
+})();;
 </script>
 </body></html>
