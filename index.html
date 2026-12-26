@@ -328,6 +328,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
   .luxe-slider:before{background:linear-gradient(rgba(4,10,20,.18),rgba(4,10,20,.18))}
 }
 
+
+/* Cinematic nearby-life reel */
+.experience-reel{position:relative;overflow:hidden;background:var(--midnight);color:var(--ivory);padding:104px 0 92px;border-top:1px solid var(--royal);border-bottom:1px solid var(--royal)}
+.experience-reel:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(184,135,63,.16),transparent 58%);pointer-events:none}
+.experience-head{position:relative;z-index:2;text-align:center;margin:0 auto 38px;max-width:760px;padding:0 18px}
+.experience-head .kicker{color:var(--royal)}
+.experience-head .title{color:var(--ivory);margin-bottom:10px}
+.experience-head .intro{color:rgba(234,217,194,.76);margin:0 auto}
+.reel-frame{position:relative;width:min(1080px,92%);margin:auto;aspect-ratio:16/8.2;min-height:300px;overflow:hidden;border:1px solid var(--royal);background:#080f19;box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 32px rgba(184,135,63,.12);isolation:isolate}
+.reel-frame:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(7,12,20,.74),rgba(7,12,20,.08) 70%),linear-gradient(0deg,rgba(7,12,20,.7),transparent 42%);box-shadow:inset 0 0 0 8px rgba(184,135,63,.12)}
+.reel-track{position:absolute;inset:0}
+.reel-slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
+.reel-slide.is-active{opacity:1;visibility:visible;z-index:1}
+.reel-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 5.5s ease}
+.reel-slide.is-active img{transform:scale(1)}
+.reel-copy{position:absolute;z-index:3;left:clamp(22px,6vw,76px);bottom:clamp(24px,6vw,70px);max-width:560px;color:var(--ivory);pointer-events:none}
+.reel-copy small{display:block;color:var(--royal);font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;margin-bottom:12px}
+.reel-copy strong{display:block;font:clamp(30px,5vw,58px)/1.04 'Playfair Display',serif;letter-spacing:-.02em;text-shadow:0 4px 25px #0008}
+.reel-copy span{display:block;margin-top:12px;color:rgba(234,217,194,.82);font-size:12px;letter-spacing:.08em}
+.reel-controls{position:absolute;z-index:4;right:22px;bottom:22px;display:flex;align-items:center;gap:12px}
+.reel-controls button{width:38px;height:38px;border:1px solid var(--royal);border-radius:50%;background:rgba(17,30,48,.72);color:var(--ivory);font:22px Georgia,serif;cursor:pointer;backdrop-filter:blur(8px)}
+.reel-controls button:hover{background:var(--royal);color:var(--midnight)}
+.reel-progress{display:flex;gap:5px;align-items:center}
+.reel-progress button{width:20px;height:2px;border:0;border-radius:0;background:rgba(234,217,194,.45);padding:0;transition:width .3s,background .3s}
+.reel-progress button.is-active{width:34px;background:var(--royal)}
+.reel-footnote{width:min(1080px,92%);margin:17px auto 0;color:rgba(234,217,194,.58);font-size:10px;line-height:1.7;text-align:center}
+@media(max-width:700px){.experience-reel{padding:72px 0}.experience-head{margin-bottom:26px}.reel-frame{width:100%;aspect-ratio:4/5;min-height:0;border-left:0;border-right:0}.reel-frame:after{background:linear-gradient(0deg,rgba(7,12,20,.86),rgba(7,12,20,.08) 70%)}.reel-slide img{object-position:center}.reel-copy{left:22px;right:18px;bottom:78px}.reel-copy strong{font-size:clamp(32px,9vw,46px)}.reel-copy span{font-size:10px}.reel-controls{left:22px;right:22px;bottom:20px;justify-content:space-between}.reel-controls button{width:34px;height:34px}.reel-progress{margin-left:auto;margin-right:auto}}
+@media(prefers-reduced-motion:reduce){.reel-slide,.reel-slide img,.reel-progress button{transition:none!important}.reel-slide img{transform:none!important}}
 </style>
 </head>
 <body>
@@ -362,6 +390,46 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--royal);outline-offs
 <section><div class="wrap why"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Brajghat%2C_Garhmukteshwar.jpg" alt="Real photograph of the Ganga river and railway bridge at Brijghat"><div><div class="kicker">More than a weekend address</div><h2 id="whyTitle" class="title">Make space for<br>what matters.</h2><p id="whyText" class="intro">A second home can mean more breathing room: time with children, reunions with old friends, family celebrations or a peaceful break from the city routine.</p><div class="benefits"><div class="benefit">🌳 <b>Closer to nature</b><span>Imagine outdoor family time.</span></div><div class="benefit">👨‍👩‍👧‍👦 <b>Family togetherness</b><span>A place for weekends and celebrations.</span></div><div class="benefit">🌊 <b>Near Maa Ganga</b><span>Explore Brijghat's spiritual atmosphere.</span></div><div class="benefit">🏡 <b>Your farmhouse plan</b><span>Explore a plot and proposed villa concept.</span></div></div></div></div></section>
 <section class="plan" id="plan"><div class="wrap"><div class="kicker" style="color:#f2d38e">Explore the proposed plan</div><h2 id="planTitle" class="title">27 plots. One place<br>to make your own.</h2><p id="planText" class="intro">The supplied planning layout identifies 27 numbered plots, an entry, internal roads and a common-facilities area.</p><div class="plan-grid"><div class="plot-board plan-image-board"><h3>Ganga Humsafar</h3><p>27-PLOT INDICATIVE SITE LAYOUT</p><a class="plan-image-link" href="assets/ganga_humsafar_premium_site_layout.png" target="_blank" rel="noopener" aria-label="Open full-size Ganga Humsafar site layout"><img class="plan-layout-image" src="assets/ganga_humsafar_premium_site_layout.png" alt="Ganga Humsafar indicative 27-plot master layout showing numbered plots, entry, gate rooms, internal roads and common facilities" loading="lazy"></a><p class="plan-image-note">Illustrative presentation of the supplied site plan. Open the image to view it full size; request the original drawing for exact plot positions and dimensions.</p></div><div><div class="facts"><div class="fact"><strong>27</strong><span>Numbered plots shown</span></div><div class="fact"><strong>60 ft</strong><span>Approach road shown</span></div><div class="fact"><strong>30 ft</strong><span>Internal roads shown</span></div><div class="fact"><strong>55 ft</strong><span>Entry gate width shown</span></div></div><p class="disclaimer">Please verify plot dimensions, area, access, common facilities, land-use status, title and applicable approvals directly with the project team before making a purchase decision. This indicative schematic is not a scaled site drawing or an approval certificate.</p><a class="btn gold" href="https://wa.me/918745863882?text=Please%20share%20the%20original%2027-plot%20site%20layout%2C%20plot%20sizes%20and%20availability.">Request Original Plot Layout ↗</a></div></div></div></section>
 <section class="location" id="location"><div class="wrap"><div class="kicker">Discover the neighbourhood</div><h2 id="locationTitle" class="title">Brijghat. The Ganga.<br>A destination with its own character.</h2><p id="locationText" class="intro">Explore the Ganga riverfront, Brijghat Clock Tower, evening Aarti and nearby pilgrimage attractions. These photographs feature public places and illustrative cultural imagery around the wider Ganga region; they do not show the Ganga Humsafar project boundary.</p><div class="loc-grid"><div class="loc-showcase"><div class="loc-slideshow" aria-label="Brijghat and Garhmukteshwar nearby attractions"><figure class="loc-slide is-active" aria-hidden="false"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ganga_river_Brajghat.jpg" alt="Ganga river and railway bridge at Brijghat, Garhmukteshwar" fetchpriority="high"><figcaption><strong>The Ganga &amp; Railway Bridge</strong><span>Brijghat · Garhmukteshwar</span></figcaption></figure><figure class="loc-slide" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Clock_tower_and_ghat%2C_Garhmukteshwar.jpg" alt="Clock tower and ghat at Garhmukteshwar" loading="lazy"><figcaption><strong>Brijghat Clock Tower &amp; Ghat</strong><span>Garhmukteshwar</span></figcaption></figure><figure class="loc-slide" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ganga_Aarti_in_Varanasi.jpg" alt="Evening Ganga Aarti, illustrative cultural image from Varanasi, not Brijghat" loading="lazy"><figcaption><strong>Evening Ganga Aarti</strong><span>Illustrative Ganga Aarti image · Varanasi</span></figcaption></figure><figure class="loc-slide" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mukteshwar_Mahadev_Temple.jpg" alt="Mukteshwar Mahadev Temple at Mukteshwar, Nainital, illustrative temple image and not a local Garhmukteshwar attraction" loading="lazy"><figcaption><strong>Temple &amp; Pilgrimage Heritage</strong><span>Illustrative temple image · Mukteshwar, Nainital</span></figcaption></figure><figure class="loc-slide" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brajghat_02.jpg" alt="Panoramic view of Brijghat, Garhmukteshwar" loading="lazy"><figcaption><strong>Riverside Panorama</strong><span>Brijghat · Garhmukteshwar</span></figcaption></figure><div class="loc-controls"><button class="loc-prev" type="button" aria-label="Previous attraction">‹</button><div class="loc-dots" role="group" aria-label="Choose attraction image"><button class="loc-dot is-active" type="button" aria-label="Show attraction 1" aria-current="true"></button><button class="loc-dot" type="button" aria-label="Show attraction 2"></button><button class="loc-dot" type="button" aria-label="Show attraction 3"></button><button class="loc-dot" type="button" aria-label="Show attraction 4"></button><button class="loc-dot" type="button" aria-label="Show attraction 5"></button></div><button class="loc-next" type="button" aria-label="Next attraction">›</button><span class="loc-count"><b class="loc-current">01</b> / 05</span></div></div><p class="loc-credit">Image credits &amp; licences: <a href="https://commons.wikimedia.org/wiki/File:Ganga_river_Brajghat.jpg" target="_blank" rel="noopener">Ganga river</a> (CC BY-SA 4.0, ArmouredCyborg); <a href="https://commons.wikimedia.org/wiki/File:Clock_tower_and_ghat,_Garhmukteshwar.jpg" target="_blank" rel="noopener">Clock tower &amp; ghat</a> (Wikimedia Commons); <a href="https://commons.wikimedia.org/wiki/File:Ganga_Aarti_in_Varanasi.jpg" target="_blank" rel="noopener">Ganga Aarti</a> (CC0, Chaitali Biswas); <a href="https://commons.wikimedia.org/wiki/File:Mukteshwar_Mahadev_Temple.jpg" target="_blank" rel="noopener">Mukteshwar temple</a> (CC BY-SA 4.0, ArmouredCyborg); <a href="https://commons.wikimedia.org/wiki/File:Brajghat_02.jpg" target="_blank" rel="noopener">Brijghat panorama</a> (CC BY-SA 4.0).</p></div><div class="mapbox"><div class="kicker">Find the area</div><h3 style="font:24px 'Playfair Display',serif;color:var(--green);margin:6px 0">Brijghat, Uttar Pradesh</h3><iframe title="Ganga Humsafar project location map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3495.9882314077436!2d78.16171107555947!3d28.80942457556812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390b772a23057fcd%3A0xf1bd1a92f98b87f7!2sGanga%20Humsafar!5e0!3m2!1sen!2sin!4v1798261284400!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="nearby"><div><b>Ganga riverfront</b>Ghats and river views</div><div><b>Brijghat Clock Tower</b>Local landmark</div><div><b>Evening Aarti</b>Spiritual experience</div><div><b>Nearby temples</b>Local pilgrimage circuit</div></div><a class="btn dark" style="width:100%;margin-top:14px" href="https://maps.app.goo.gl/deqsMyFHxzpsHSwL9?g_st=ic" target="_blank" rel="noopener">Open Exact Project Pin ↗</a><p style="font-size:10px;color:#7d8a81;margin-bottom:0">Use the shared project pin for the specific site location and directions.</p></div></div></div></section>
+
+<section class="experience-reel" id="experienceReel" aria-label="More than a weekend address — nearby nature and experiences">
+  <div class="experience-head">
+    <div class="kicker">A life beyond the city</div>
+    <h2 class="title">More than a weekend address</h2>
+    <p class="intro">Make space for what matters. Discover the river, open landscapes, orchards and the slower rhythm of the Brijghat region.</p>
+  </div>
+  <div class="reel-frame" tabindex="0">
+    <div class="reel-track">
+      <figure class="reel-slide is-active" aria-hidden="false">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ganga_river_Brajghat.jpg" alt="Ganga river and railway bridge at Brijghat" fetchpriority="lazy">
+        <figcaption class="reel-copy"><small>01 / THE RIVER</small><strong>Let the Ganga<br>set the pace.</strong><span>River views · Brijghat</span></figcaption>
+      </figure>
+      <figure class="reel-slide" aria-hidden="true">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brajghat_02.jpg" alt="Wide riverside panorama at Brijghat" loading="lazy">
+        <figcaption class="reel-copy"><small>02 / OPEN HORIZONS</small><strong>Room to breathe.<br>Space to belong.</strong><span>Riverside landscape · Brijghat</span></figcaption>
+      </figure>
+      <figure class="reel-slide" aria-hidden="true">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Migratory_Birds_At_Hastinapur.jpg" alt="Migratory birds in the Hastinapur wetland landscape" loading="lazy">
+        <figcaption class="reel-copy"><small>03 / WILDERNESS NEARBY</small><strong>Follow the call<br>of the wild.</strong><span>Birdlife · Hastinapur wetland region</span></figcaption>
+      </figure>
+      <figure class="reel-slide" aria-hidden="true">
+        <img src="https://dyimg1.realestateindia.com/proj_images/project54286/projGal-4-770x400.jpeg" alt="Mango orchard in the Garhmukteshwar region" loading="lazy">
+        <figcaption class="reel-copy"><small>04 / ROOTED IN NATURE</small><strong>Slow mornings.<br>Orchard afternoons.</strong><span>Mango farm landscape · regional reference</span></figcaption>
+      </figure>
+      <figure class="reel-slide" aria-hidden="true">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ganges-river-dolphins.jpg" alt="Ganges river dolphin, representative wildlife photograph not taken at Brijghat" loading="lazy">
+        <figcaption class="reel-copy"><small>05 / A RARE NATURAL WORLD</small><strong>A river worth<br>protecting.</strong><span>Ganges river dolphin · representative wildlife image</span></figcaption>
+      </figure>
+    </div>
+    <div class="reel-controls">
+      <button class="reel-prev" type="button" aria-label="Previous experience">‹</button>
+      <div class="reel-progress" role="group" aria-label="Choose experience">
+        <button class="is-active" type="button" aria-label="Show river"></button><button type="button" aria-label="Show open horizons"></button><button type="button" aria-label="Show wetland birds"></button><button type="button" aria-label="Show mango orchard"></button><button type="button" aria-label="Show river dolphin"></button>
+      </div>
+      <button class="reel-next" type="button" aria-label="Next experience">›</button>
+    </div>
+  </div>
+  <p class="reel-footnote">Nearby landscapes and illustrative regional imagery; not all photographs depict the project site or facilities. Dolphin sightings are not guaranteed. Activities, access and third-party experiences are independently operated and should be confirmed before visiting. Orchard image source: regional property listing; wildlife image: Wikimedia Commons, CC BY-SA 4.0.</p>
+</section>
 <section class="cta"><div class="wrap cta-in"><div><h2 id="ctaTitle">Don't just browse the idea.<br>Come and experience the location.</h2><p id="ctaText">Request plot details and plan a guided property visit.</p></div><a id="ctaButton" class="btn dark" href="#contact">Plan My Site Visit →</a></div></section>
 <section id="contact"><div class="wrap contact-grid"><div class="contact-side"><div class="kicker">Start a conversation</div><h2 id="contactTitle">See the plots.<br>Explore the possibilities.</h2><p id="contactText">Share your details and our team can connect with you on WhatsApp about the 27 farmhouse plots, proposed villa concepts and a site visit.</p><p><b>📍 Brijghat – Near Delhi-NCR</b><br><b>WhatsApp: +91 87458 63882</b></p></div><form class="form" id="leadform"><label id="labelName" for="name">Your name</label><input id="name" required placeholder="Enter your name"><label id="labelPhone" for="phone">Mobile number</label><input id="phone" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number"><label id="labelInterest" for="interest">What are you interested in?</label><select id="interest"><option>Farmhouse plot</option><option>Bamboo villa concept</option><option>Earthen retreat concept</option><option>Modern villa concept</option><option>Just exploring</option></select><label id="labelVisit" for="visit">Preferred site visit</label><select id="visit"><option>Weekend</option><option>Weekday</option><option>Call me to discuss</option></select><button class="btn" id="formSubmit" type="submit">Continue on WhatsApp ↗</button><small>Your details will be added to a WhatsApp message for you to review and send. This page does not store form data.</small></form></div></section>
 </main>
@@ -512,4 +580,20 @@ document.getElementById('leadform').addEventListener('submit',function(e){e.prev
  root.addEventListener('mouseenter',()=>{hover=true;stop();});root.addEventListener('mouseleave',()=>{hover=false;start();});root.addEventListener('focusin',()=>{focus=true;stop();});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){focus=false;start();}});
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());if(reduced.addEventListener)reduced.addEventListener('change',start);show(0);start();
 })();
-</script></body></html>
+</script>
+<script>
+(function(){
+ const root=document.querySelector('#experienceReel');if(!root)return;
+ const slides=[...root.querySelectorAll('.reel-slide')],dots=[...root.querySelectorAll('.reel-progress button')];
+ const prev=root.querySelector('.reel-prev'),next=root.querySelector('.reel-next'),frame=root.querySelector('.reel-frame');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let active=0,timer=null,hover=false,focus=false;
+ function show(n){active=(n+slides.length)%slides.length;slides.forEach((s,i)=>{const on=i===active;s.classList.toggle('is-active',on);s.setAttribute('aria-hidden',on?'false':'true');const im=s.querySelector('img');if(on&&im)im.loading='eager';});dots.forEach((d,i)=>{d.classList.toggle('is-active',i===active);if(i===active)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+ function stop(){if(timer!==null){clearInterval(timer);timer=null;}}
+ function start(){stop();if(document.hidden||hover||focus||reduced.matches||slides.length<2)return;timer=setInterval(()=>show(active+1),3600);}
+ prev.addEventListener('click',()=>{show(active-1);start();});next.addEventListener('click',()=>{show(active+1);start();});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start();}));
+ frame.addEventListener('mouseenter',()=>{hover=true;stop();});frame.addEventListener('mouseleave',()=>{hover=false;start();});frame.addEventListener('focusin',()=>{focus=true;stop();});frame.addEventListener('focusout',e=>{if(!frame.contains(e.relatedTarget)){focus=false;start();}});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());if(reduced.addEventListener)reduced.addEventListener('change',start);show(0);start();
+})();
+</script>
+</body></html>
